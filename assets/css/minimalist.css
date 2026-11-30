@@ -46,3 +46,34 @@
 .academic-dialog-actions{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
 .academic-dialog button{border:1px solid var(--portfolio-line);background:#fff;color:var(--portfolio-blue);padding:6px 12px;border-radius:3px;cursor:pointer;font:inherit;font-size:14px}
 @media(max-width:640px){.academic-portfolio{padding:32px 20px}.academic-profile{grid-template-columns:100px minmax(0,1fr);gap:18px}.academic-portrait{width:100px}.academic-profile-content{display:contents}.academic-identity{grid-column:2}.academic-bio,.academic-social{grid-column:1/-1}.academic-social{margin-top:0}.academic-interests ul{columns:1}.academic-section{margin-top:30px}.academic-history{grid-template-columns:1fr;gap:22px}.academic-pub{grid-template-columns:1fr;gap:3px}.academic-venue-label{padding-top:0}}
+
+
+/* Full publication archive: restore the original badge-and-button visual hierarchy,
+   using blue instead of emerald. Scoped so the homepage stays minimalist. */
+.academic-publications h1{font-size:clamp(34px,5vw,48px);font-weight:700}
+.academic-publications .academic-year{margin-top:42px}
+.academic-publications .academic-year>h2{font-size:32px;font-weight:300;color:#64748b;border-bottom:1px solid #e5e7eb;padding-bottom:8px;margin-bottom:12px}
+.academic-publications .academic-pub{grid-template-columns:136px minmax(0,1fr);align-items:start;gap:20px;padding:20px 0 24px;margin:0 0 4px;border-bottom:1px solid #eef0f2}
+.academic-publications .academic-pub:last-child{border-bottom:0}
+.academic-publications .academic-venue-label{display:block;width:100%;padding:5px 9px;border-radius:4px;background:linear-gradient(135deg,#3674a6,#245b86);color:#fff;font-size:12px;line-height:1.45;font-weight:600;letter-spacing:.04em;text-align:center;text-transform:uppercase}
+.academic-publications .academic-pub h3{font-size:18px;font-weight:600;line-height:1.5}
+.academic-publications .academic-pub h3 a{color:var(--portfolio-blue)}
+.academic-publications .academic-authors,.academic-publications .academic-venue{font-size:15px;margin-top:5px}
+.academic-publications .academic-links{gap:7px;margin-top:10px}
+.academic-publications .academic-links>*+*::before{content:none}
+.academic-publications .academic-links>a{display:inline-flex;align-items:center;border:1px solid #cbd5e1;color:#374151;background:white;border-radius:4px;padding:4px 11px;font-size:11px;font-weight:600;letter-spacing:.045em;text-transform:uppercase}
+.academic-publications .academic-links>a:hover{background:#eff5fa;border-color:#94b1c9;color:var(--portfolio-blue);text-decoration:none}
+/* Tutorials: event cards rather than bibliographic rows. */
+.academic-tutorial-list{display:grid;grid-template-columns:1fr;gap:18px;margin-top:20px}
+.academic-tutorial{border:1px solid #dce4ec;border-radius:6px;padding:24px;background:#fff}
+.academic-tutorial-header{display:flex;align-items:center;gap:15px;margin-bottom:17px}
+.academic-tutorial-icon{width:58px;height:58px;flex-shrink:0;border-radius:6px;background:#eff5fa;color:var(--portfolio-blue);display:grid;place-items:center}
+.academic-tutorial-kind{margin:0;color:var(--portfolio-muted);font-size:10px;font-weight:650;letter-spacing:.09em;text-transform:uppercase}
+.academic-tutorial-venue{margin:1px 0;color:var(--portfolio-blue);font-size:14px;font-weight:650}
+.academic-tutorial-location{margin:0;display:flex;align-items:center;gap:5px;color:var(--portfolio-muted);font-size:13px}
+.academic-tutorial h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+.academic-tutorial h3 a{color:var(--portfolio-ink)}
+.academic-tutorial h3 a:hover{color:var(--portfolio-blue)}
+.academic-tutorial .academic-entry-summary{margin:12px 0 14px;color:var(--portfolio-muted)}
+.academic-tutorial-link{display:inline-flex;align-items:center;gap:6px;border-bottom:1px solid #b6ccdf;font-size:14px;font-weight:600}
+@media(max-width:640px){.academic-publications .academic-pub{grid-template-columns:1fr;gap:10px;padding:16px 0 20px}.academic-publications .academic-venue-label{width:fit-content;max-width:100%;text-align:left}.academic-publications .academic-year>h2{font-size:28px}.academic-tutorial{padding:18px}.academic-tutorial h3{font-size:18px}}

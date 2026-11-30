@@ -1,0 +1,37 @@
+{{ define "main" }}
+{{ partial "minimalist/styles.html" . }}
+<div class="academic-portfolio academic-tutorials">
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="academic-bio">{{ . }}</div>{{ end }}
+  {{ $years := slice }}
+  {{ range .Params.tutorials }}
+    {{ $years = $years | append .year }}
+  {{ end }}
+  {{ range sort (uniq $years) "value" "desc" }}
+    {{ $year := . }}
+    <section class="academic-year" id="year-{{ $year }}">
+      <h2>{{ $year }}</h2>
+      <div class="academic-tutorial-list">
+      {{ range where $.Params.tutorials "year" $year }}
+      <article class="academic-tutorial">
+        <header class="academic-tutorial-header">
+          <div class="academic-tutorial-icon" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="12" rx="1"/><path d="M12 15v6m-5 0 5-6 5 6M7 10l3-3 3 3 4-4"/></svg>
+          </div>
+          <div>
+            <p class="academic-tutorial-kind">Conference tutorial</p>
+            <p class="academic-tutorial-venue">{{ .venue }}</p>
+            <p class="academic-tutorial-location"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>{{ .location }}</p>
+          </div>
+        </header>
+        <h3><a href="{{ .website }}" target="_blank" rel="noopener">{{ .title }}</a></h3>
+        <p class="academic-authors">{{ range $i, $name := .presenters }}{{ if $i }}, {{ end }}{{ if eq $name "Bhawna Piryani" }}<strong>{{ $name }}</strong>{{ else }}{{ $name }}{{ end }}{{ end }}</p>
+        <p class="academic-entry-summary">{{ .description }}</p>
+        <a class="academic-tutorial-link" href="{{ .website }}" target="_blank" rel="noopener">Tutorial website <span aria-hidden="true">↗</span></a>
+      </article>
+      {{ end }}
+      </div>
+    </section>
+  {{ end }}
+</div>
+{{ end }}

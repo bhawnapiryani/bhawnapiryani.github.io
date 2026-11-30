@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{ partial "minimalist/styles.html" . }}
-<div class="academic-portfolio">
+<div class="academic-portfolio academic-publications">
   <h1>{{ .Title }}</h1>
   {{ with .Content }}<div class="academic-bio">{{ . }}</div>{{ end }}
   {{ range .Data.Pages.GroupByDate "2006" "desc" }}

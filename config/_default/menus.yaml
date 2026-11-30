@@ -16,6 +16,10 @@ main:
   #   url: /project/
   #   weight: 40
   
+  - name: Talks & Tutorials
+    url: '/tutorials/'
+    weight: 40
+
   - name: Contact
     url: /contact
     weight: 50
