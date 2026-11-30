@@ -1,0 +1,31 @@
+{{ define "main" }}
+{{ partial "minimalist/styles.html" . }}
+<div class="academic-portfolio">
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="academic-bio">{{ . }}</div>{{ end }}
+  {{ $years := slice }}
+  {{ range .Params.tutorials }}
+    {{ $years = $years | append .year }}
+  {{ end }}
+  {{ range sort (uniq $years) "value" "desc" }}
+    {{ $year := . }}
+    <section class="academic-year" id="year-{{ $year }}">
+      <h2>{{ $year }}</h2>
+      {{ range where $.Params.tutorials "year" $year }}
+      <article class="academic-pub">
+        <div>
+          <div class="academic-venue-label">{{ .venue }}</div>
+          <div class="academic-entry-meta">{{ .location }}</div>
+        </div>
+        <div>
+          <h3><a href="{{ .website }}" target="_blank" rel="noopener">{{ .title }}</a></h3>
+          <p class="academic-authors">{{ range $i, $name := .presenters }}{{ if $i }}, {{ end }}{{ if eq $name "Bhawna Piryani" }}<strong>{{ $name }}</strong>{{ else }}{{ $name }}{{ end }}{{ end }}</p>
+          <p class="academic-entry-summary">{{ .description }}</p>
+          <div class="academic-links"><a href="{{ .website }}" target="_blank" rel="noopener">Tutorial website</a></div>
+        </div>
+      </article>
+      {{ end }}
+    </section>
+  {{ end }}
+</div>
+{{ end }}
