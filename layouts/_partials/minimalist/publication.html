@@ -1,0 +1,36 @@
+{{ $paper := . }}
+<article class="academic-pub">
+  <div class="academic-venue-label">{{ with .Params.publication_short }}{{ . }}{{ else }}{{ $paper.Date.Format "2006" }}{{ end }}</div>
+  <div>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    {{ with .Params.authors }}
+    <p class="academic-authors">{{ range $i, $author := . }}{{ if $i }}, {{ end }}{{ if or (eq $author "admin") (eq (lower $author) "bhawna piryani") }}<strong>Bhawna Piryani</strong>{{ else }}{{ $author }}{{ end }}{{ end }}</p>
+    {{ end }}
+    {{ with .Params.publication }}<p class="academic-venue">{{ . }}</p>{{ end }}
+    <div class="academic-links">
+      {{ $seen := newScratch }}
+      {{ $seen.Set "urls" (slice) }}
+      {{ range $key := slice "pdf" "code" "dataset" "bib" "project" "slides" "video" "poster" "source" }}
+        {{ with index $paper.Params (printf "url_%s" $key) }}
+          {{ if not (in ($seen.Get "urls") .) }}
+          {{ $seen.Add "urls" (slice .) }}
+          {{ if eq $key "bib" }}<a href="{{ . }}" data-academic-bib>BibTeX</a>{{ else }}<a href="{{ . }}" target="_blank" rel="noopener">{{ if eq $key "pdf" }}Paper{{ else }}{{ $key | humanize }}{{ end }}</a>{{ end }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+      {{ range .Params.links }}
+        {{ $link := . }}
+        {{ with .url }}
+          {{ if not (in ($seen.Get "urls") .) }}
+            {{ $seen.Add "urls" (slice .) }}
+            <a href="{{ . }}" target="_blank" rel="noopener">{{ $link.name | default "Link" }}</a>
+          {{ end }}
+        {{ end }}
+      {{ end }}
+      {{ with .Params.doi }}
+        {{ $doi := printf "https://doi.org/%s" . }}
+        {{ if not (in ($seen.Get "urls") $doi) }}<a href="{{ $doi }}" target="_blank" rel="noopener">DOI</a>{{ end }}
+      {{ end }}
+    </div>
+  </div>
+</article>
