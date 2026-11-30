@@ -1,0 +1,48 @@
+<dialog id="academic-citation" class="academic-dialog" aria-labelledby="academic-citation-heading">
+  <h2 id="academic-citation-heading">Citation</h2>
+  <pre id="academic-bib-text" aria-live="polite"></pre>
+  <div class="academic-dialog-actions">
+    <a id="academic-bib-source" href="#">Open BibTeX file</a>
+    <button id="academic-bib-copy" type="button" disabled>Copy to clipboard</button>
+    <button id="academic-bib-close" type="button">Close</button>
+  </div>
+</dialog>
+<script>
+(() => {
+  const dialog = document.getElementById('academic-citation');
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+  const output = document.getElementById('academic-bib-text');
+  const copy = document.getElementById('academic-bib-copy');
+  const source = document.getElementById('academic-bib-source');
+  let generation = 0;
+  document.querySelectorAll('[data-academic-bib]').forEach(link => link.addEventListener('click', async event => {
+    event.preventDefault();
+    const current = ++generation;
+    source.href = link.href;
+    output.textContent = 'Loading citation…';
+    copy.disabled = true;
+    copy.textContent = 'Copy to clipboard';
+    if (!dialog.open) dialog.showModal();
+    try {
+      const response = await fetch(link.href);
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const citation = await response.text();
+      if (current !== generation) return;
+      output.textContent = citation;
+      copy.disabled = false;
+    } catch (error) {
+      if (current === generation) output.textContent = 'Unable to load citation. Open the BibTeX file using the link below.';
+    }
+  }));
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(output.textContent);
+      copy.textContent = 'Copied!';
+    } catch (error) {
+      copy.textContent = 'Copy failed — select the text to copy';
+    }
+  });
+  document.getElementById('academic-bib-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close(); } });
+})();
+</script>

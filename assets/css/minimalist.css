@@ -1,0 +1,48 @@
+/* Minimalist academic portfolio — presentation only. */
+:root{--portfolio-ink:#22272d;--portfolio-muted:#60666c;--portfolio-blue:#245b86;--portfolio-line:#e4e6e8}
+.academic-portfolio{box-sizing:border-box;max-width:970px;width:100%;margin:0 auto;padding:52px 24px 48px;color:var(--portfolio-ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.academic-portfolio *{box-sizing:border-box}
+.academic-portfolio a{color:var(--portfolio-blue);text-decoration:none}
+.academic-portfolio a:hover{text-decoration:underline}
+.academic-portfolio a:focus-visible,.academic-portfolio button:focus-visible{outline:2px solid var(--portfolio-blue);outline-offset:3px}
+.academic-portfolio h1,.academic-portfolio h2,.academic-portfolio h3{color:var(--portfolio-ink);font-family:inherit;text-transform:none;letter-spacing:-.025em;font-weight:650;line-height:1.3}
+.academic-portfolio h1{font-size:clamp(28px,4vw,38px);margin:0 0 7px}
+.academic-portfolio h2{font-size:21px;margin:0 0 18px}
+.academic-portfolio h3{font-size:16px;letter-spacing:0;margin:0}
+.academic-profile{display:grid;grid-template-columns:175px minmax(0,1fr);gap:42px;align-items:start}
+.academic-portrait{display:block;width:175px;max-width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center;border-radius:3px;background:#f2f3f4}
+.academic-affiliation{font-size:15px;color:var(--portfolio-muted);margin:0 0 16px}
+.academic-bio p{margin:0 0 12px}
+.academic-social{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:16px}
+.academic-section{border-top:1px solid var(--portfolio-line);margin-top:42px;padding-top:25px}
+.academic-section-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.academic-section-heading>a{font-size:14px}
+.academic-interests ul{margin:0;padding-left:1.2em;list-style:disc;columns:2;column-gap:30px}
+.academic-interests li{margin:4px 0;break-inside:avoid}
+.academic-pub{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;padding:15px 0;border-bottom:1px solid var(--portfolio-line)}
+.academic-pub:last-child{border-bottom:0}
+.academic-venue-label{color:var(--portfolio-blue);font-size:12px;font-weight:600;line-height:1.5;padding-top:3px;overflow-wrap:anywhere}
+.academic-pub h3 a{color:var(--portfolio-ink)}
+.academic-pub h3 a:hover{color:var(--portfolio-blue)}
+.academic-authors,.academic-venue{color:var(--portfolio-muted);font-size:14px;line-height:1.55;margin:5px 0 0}
+.academic-authors strong{color:var(--portfolio-ink);font-weight:650}
+.academic-venue{font-style:italic}
+.academic-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;font-size:13px;margin-top:6px}
+.academic-links>*+*::before{content:"·";color:var(--portfolio-muted);display:inline-block;margin:0 9px;pointer-events:none}
+.academic-year{margin-top:32px}
+.academic-year>h2{font-size:23px;border-bottom:1px solid var(--portfolio-line);padding-bottom:10px;margin-bottom:4px}
+.academic-entry{padding:10px 0 14px}
+.academic-entry+.academic-entry{border-top:1px solid var(--portfolio-line);padding-top:18px}
+.academic-entry h3{margin:0 0 3px}
+.academic-entry-meta{color:var(--portfolio-muted);font-size:14px;margin:0 0 7px}
+.academic-entry-summary{font-size:15px}
+.academic-entry-summary p{margin:6px 0}
+.academic-entry-summary ul{list-style:disc;padding-left:1.2em;margin:5px 0}
+.academic-entry-summary li{margin:3px 0}
+.academic-history{display:grid;grid-template-columns:1fr 1fr;gap:38px}
+.academic-dialog{position:fixed;inset:0;margin:auto;max-width:min(700px,92vw);width:100%;max-height:85vh;overflow:auto;background:white;color:var(--portfolio-ink);border:1px solid var(--portfolio-line);border-radius:5px;padding:24px;box-shadow:0 15px 45px #0002}
+.academic-dialog::backdrop{background:#0005}
+.academic-dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f6f7;padding:15px;font-size:13px;border:1px solid var(--portfolio-line);margin:16px 0}
+.academic-dialog-actions{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+.academic-dialog button{border:1px solid var(--portfolio-line);background:#fff;color:var(--portfolio-blue);padding:6px 12px;border-radius:3px;cursor:pointer;font:inherit;font-size:14px}
+@media(max-width:640px){.academic-portfolio{padding:32px 20px}.academic-profile{grid-template-columns:100px minmax(0,1fr);gap:18px}.academic-portrait{width:100px}.academic-profile-content{display:contents}.academic-identity{grid-column:2}.academic-bio,.academic-social{grid-column:1/-1}.academic-social{margin-top:0}.academic-interests ul{columns:1}.academic-section{margin-top:30px}.academic-history{grid-template-columns:1fr;gap:22px}.academic-pub{grid-template-columns:1fr;gap:3px}.academic-venue-label{padding-top:0}}

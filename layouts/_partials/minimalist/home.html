@@ -1,0 +1,71 @@
+{{ partial "minimalist/styles.html" . }}
+{{ $profile := site.GetPage "/authors/admin" }}
+<div class="academic-portfolio">
+  {{ with $profile }}
+  <section class="academic-profile" aria-label="Profile">
+    {{ with .Resources.GetMatch "avatar.jpg" }}<img class="academic-portrait" src="{{ .RelPermalink }}" alt="{{ $profile.Title }}" width="175" height="219">{{ end }}
+    <div class="academic-profile-content">
+      <div class="academic-identity">
+        <h1>{{ .Title }}</h1>
+        <div class="academic-affiliation">{{ .Params.role }}{{ range .Params.organizations }}<br>{{ if .url }}<a href="{{ .url }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}{{ end }}</div>
+      </div>
+      <div class="academic-bio">{{ .Content }}</div>
+      <div class="academic-social">
+        {{ $labels := dict "academicons/google-scholar" "Google Scholar" "brands/github" "GitHub" "brands/linkedin" "LinkedIn" "academicons/orcid" "ORCID" "at-symbol" "Email" }}
+        {{ range .Params.profiles }}
+          {{ $item := . }}
+          {{ with or .url .link }}<a href="{{ . }}">{{ index $labels $item.icon | default ($item.label | default $item.icon) }}</a>{{ end }}
+        {{ end }}
+      </div>
+    </div>
+  </section>
+  {{ end }}
+  {{ range .Params.sections }}
+    {{ if eq .block "markdown" }}
+      <section class="academic-section academic-interests" id="research">
+        <h2>{{ .content.title }}</h2>
+        {{ .content.text | markdownify }}
+      </section>
+    {{ end }}
+  {{ end }}
+  <section class="academic-section" id="publications">
+    <div class="academic-section-heading"><h2>Selected Publications</h2><a href="{{ "publication/" | relURL }}">See all publications →</a></div>
+    {{ $papers := where site.RegularPages "Section" "publication" }}
+    {{ range first 5 (sort $papers "Date" "desc") }}{{ partial "minimalist/publication.html" . }}{{ end }}
+  </section>
+  {{ with $profile }}
+  <section class="academic-section academic-history" id="experience">
+    <div>
+      <h2>Experience</h2>
+      {{ range .Params.work }}
+        <article class="academic-entry">
+          <h3>{{ .position }}</h3>
+          <p class="academic-entry-meta">{{ if .company_url }}<a href="{{ .company_url }}">{{ .company_name }}</a>{{ else }}{{ .company_name }}{{ end }}<br>{{ with .date_start }}{{ time.Format "January 2006" . }}{{ end }} – {{ with .date_end }}{{ time.Format "January 2006" . }}{{ else }}Present{{ end }}</p>
+          {{ with .summary }}<div class="academic-entry-summary">{{ . | markdownify }}</div>{{ end }}
+        </article>
+      {{ end }}
+    </div>
+    <div>
+      <h2>Education</h2>
+      {{ range .Params.education }}
+        <article class="academic-entry">
+          <h3>{{ .area }}</h3>
+          <p class="academic-entry-meta">{{ .institution }}<br>{{ with .date_start }}{{ time.Format "January 2006" . }}{{ end }} – {{ with .date_end }}{{ time.Format "January 2006" . }}{{ else }}Present{{ end }}</p>
+          {{ with .summary }}<div class="academic-entry-summary">{{ . | markdownify }}</div>{{ end }}
+        </article>
+      {{ end }}
+    </div>
+  </section>
+  <section class="academic-section" id="awards">
+    <h2>Awards</h2>
+    {{ range .Params.awards }}
+      <article class="academic-entry">
+        <h3>{{ if .url }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
+        <p class="academic-entry-meta">{{ .awarder }}{{ with .date }} · {{ time.Format "January 2006" . }}{{ end }}</p>
+        {{ with .summary }}<div class="academic-entry-summary">{{ . | markdownify }}</div>{{ end }}
+      </article>
+    {{ end }}
+  </section>
+  {{ end }}
+  {{ partial "minimalist/citation.html" . }}
+</div>
