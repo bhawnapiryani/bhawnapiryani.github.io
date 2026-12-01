@@ -33,18 +33,14 @@
         </section>
         {{ end }}
       {{ end }}
-      {{ with site.GetPage "/community" }}
-  <section class="academic-section academic-community" id="community">
-    <div class="academic-section-heading"><h2>Featured Initiative</h2><a href="{{ .RelPermalink }}">Community &amp; Service →</a></div>
-    {{ partial "minimalist/lab.html" . }}
-  </section>
-  {{ end }}
   {{ with site.Data.academic_news }}
-  <section class="academic-section" id="news">
-    <h2>News</h2>
+  <section class="academic-section academic-home-news" id="news">
+    <h2><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg> News</h2>
     <ul class="academic-news">
       {{ range . }}
+      {{ if not .hide_on_home }}
       <li><time>{{ .date }}</time><div>{{ .text }} {{ with .url }}<a href="{{ . }}">Details ↗</a>{{ end }}</div></li>
+      {{ end }}
       {{ end }}
     </ul>
   </section>
