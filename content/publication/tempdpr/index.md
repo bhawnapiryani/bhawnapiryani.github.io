@@ -1,4 +1,5 @@
 ---
+publication_order: 3
 title: 'TempRetriever: Fusion-based Temporal Dense Passage Retrieval for Time-Sensitive Questions'
 
 # Authors

@@ -1,4 +1,5 @@
 ---
+publication_order: 7
 title: "HintEval: An Open-Source Python Toolkit for Hint Generation and Hint Evaluation"
 authors:
   - "Jamshid Mozafari"

@@ -1,0 +1,17 @@
+{{- $ordered := slice -}}
+{{- $remaining := slice -}}
+{{- range . -}}
+  {{- if isset .Params "publication_order" -}}
+    {{- $ordered = $ordered | append . -}}
+  {{- else -}}
+    {{- $remaining = $remaining | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $result := slice -}}
+{{- range sort $ordered "Params.publication_order" "asc" -}}
+  {{- $result = $result | append . -}}
+{{- end -}}
+{{- range sort $remaining "Date" "desc" -}}
+  {{- $result = $result | append . -}}
+{{- end -}}
+{{- return $result -}}

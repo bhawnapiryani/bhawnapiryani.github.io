@@ -48,7 +48,11 @@
   <section class="academic-section" id="publications">
     <div class="academic-section-heading"><h2>Selected Publications</h2><a href="{{ "publication/" | relURL }}">See all publications →</a></div>
     {{ $papers := where site.RegularPages "Section" "publication" }}
-    {{ range first 5 (sort $papers "Date" "desc") }}{{ partial "minimalist/publication.html" . }}{{ end }}
+    {{ $ordered := slice }}
+    {{ range $papers.GroupByDate "2006" "desc" }}
+      {{ range partial "minimalist/ordered-publications.html" .Pages }}{{ $ordered = $ordered | append . }}{{ end }}
+    {{ end }}
+    {{ range first 5 $ordered }}{{ partial "minimalist/publication.html" . }}{{ end }}
   </section>
     </div>
   </div>

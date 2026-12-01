@@ -1,4 +1,5 @@
 ---
+publication_order: 2
 title: "Does the Temporal Focus of Information Affect Confidence Calibration in LLMs? A Study of Temporal Effects on Model Confidence"
 authors:
   - "admin"
