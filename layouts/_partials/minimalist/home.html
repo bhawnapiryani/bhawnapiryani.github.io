@@ -39,7 +39,7 @@
     <ul class="academic-news">
       {{ range . }}
       {{ if not .hide_on_home }}
-      <li><time>{{ .date }}</time><div>{{ .text | markdownify }} {{ with .url }}<a href="{{ . }}">Details ↗</a>{{ end }}</div></li>
+      <li><time>{{ .date }}</time><div>{{ .text | markdownify }}</div></li>
       {{ end }}
       {{ end }}
     </ul>
