@@ -77,3 +77,15 @@
 .academic-tutorial .academic-entry-summary{margin:12px 0 14px;color:var(--portfolio-muted)}
 .academic-tutorial-link{display:inline-flex;align-items:center;gap:6px;border-bottom:1px solid #b6ccdf;font-size:14px;font-weight:600}
 @media(max-width:640px){.academic-publications .academic-pub{grid-template-columns:1fr;gap:10px;padding:16px 0 20px}.academic-publications .academic-venue-label{width:fit-content;max-width:100%;text-align:left}.academic-publications .academic-year>h2{font-size:28px}.academic-tutorial{padding:18px}.academic-tutorial h3{font-size:18px}}
+
+/* CV: chronological entries, no decorative timelines or duplicate profile data. */
+.academic-portfolio .academic-about-heading{font-size:19px;margin:17px 0 8px}
+.academic-cv-name{color:var(--portfolio-muted);font-size:15px;margin:8px 0 20px}
+.academic-cv-nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px}
+.academic-cv .academic-section{scroll-margin-top:100px;margin-top:30px}
+.academic-cv-entry{display:grid;grid-template-columns:175px minmax(0,1fr);gap:22px;padding:13px 0 17px}
+.academic-cv-entry+.academic-cv-entry{border-top:1px solid var(--portfolio-line);padding-top:18px}
+.academic-cv-date{color:var(--portfolio-muted);font-size:13px;padding-top:2px;line-height:1.55}
+.academic-cv-entry h3{margin:0 0 4px;font-size:16px}
+.academic-cv-entry .academic-entry-summary{color:var(--portfolio-ink)}
+@media(max-width:640px){.academic-cv-entry{grid-template-columns:1fr;gap:5px}.academic-cv-date{padding:0}.academic-cv-nav{gap:7px 15px}}

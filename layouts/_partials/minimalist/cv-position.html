@@ -1,0 +1,6 @@
+<article class="academic-cv-entry">
+  <div class="academic-cv-date">{{ partial "minimalist/cv-dates.html" . }}</div>
+  <div><h3>{{ .position }}</h3>
+  <p class="academic-entry-meta">{{ if .company_url }}<a href="{{ .company_url }}">{{ .company_name }}</a>{{ else }}{{ .company_name }}{{ end }}</p>
+  {{ with .summary }}<div class="academic-entry-summary">{{ replaceRE "(?m)^[ \\t]*-[ \\t]*$" "" . | markdownify }}</div>{{ end }}</div>
+</article>
