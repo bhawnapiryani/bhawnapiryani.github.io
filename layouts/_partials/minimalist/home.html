@@ -35,6 +35,22 @@
       {{ end }}
     </div>
   </div>
+  {{ with site.GetPage "/community" }}
+  <section class="academic-section academic-community" id="community">
+    <div class="academic-section-heading"><h2>Featured Initiative</h2><a href="{{ .RelPermalink }}">Community &amp; Service →</a></div>
+    {{ partial "minimalist/lab.html" . }}
+  </section>
+  {{ end }}
+  {{ with site.Data.academic_news }}
+  <section class="academic-section" id="news">
+    <h2>News</h2>
+    <ul class="academic-news">
+      {{ range . }}
+      <li><time>{{ .date }}</time><div>{{ .text }} {{ with .url }}<a href="{{ . }}">Details ↗</a>{{ end }}</div></li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
   <section class="academic-section" id="publications">
     <div class="academic-section-heading"><h2>Selected Publications</h2><a href="{{ "publication/" | relURL }}">See all publications →</a></div>
     {{ $papers := where site.RegularPages "Section" "publication" }}

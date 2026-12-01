@@ -1,0 +1,18 @@
+{{ with .Params.lab }}
+<article class="academic-lab">
+  <div class="academic-lab-meta"><span>{{ .venue }}</span><span>{{ .role }}</span></div>
+  <h3><a href="{{ .website }}">{{ .name }}</a></h3>
+  <p class="academic-lab-subtitle">{{ .subtitle }}</p>
+  <p class="academic-lab-description">{{ .description }}</p>
+  <div class="academic-lab-tasks">
+    {{ range .tasks }}
+    <div class="academic-lab-task">
+      <span class="academic-lab-task-label">Task {{ .number }}</span>
+      <h4>{{ .title }}</h4>
+      <p>{{ .description }}</p>
+    </div>
+    {{ end }}
+  </div>
+  <a class="academic-tutorial-link" href="{{ .website }}">Visit the lab website ↗</a>
+</article>
+{{ end }}
