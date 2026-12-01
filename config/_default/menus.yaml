@@ -20,6 +20,10 @@ main:
     url: '/tutorials/'
     weight: 40
 
+  - name: CV
+    url: '/cv/'
+    weight: 45
+
   - name: Contact
     url: /contact
     weight: 50

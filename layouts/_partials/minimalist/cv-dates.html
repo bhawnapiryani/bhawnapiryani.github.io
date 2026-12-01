@@ -1,0 +1,1 @@
+{{ with .date_start }}{{ time.Format "Jan 2006" . }}{{ end }} – {{ with .date_end }}{{ time.Format "Jan 2006" . }}{{ else }}Present{{ end }}
