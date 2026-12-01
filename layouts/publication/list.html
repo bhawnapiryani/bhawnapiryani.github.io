@@ -6,7 +6,7 @@
   {{ range .Data.Pages.GroupByDate "2006" "desc" }}
   <section class="academic-year" id="year-{{ .Key }}">
     <h2>{{ .Key }}</h2>
-    {{ range .Pages }}{{ partial "minimalist/publication.html" . }}{{ end }}
+    {{ range partial "minimalist/ordered-publications.html" .Pages }}{{ partial "minimalist/publication.html" . }}{{ end }}
   </section>
   {{ end }}
   {{ partial "minimalist/citation.html" . }}

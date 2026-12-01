@@ -1,4 +1,5 @@
 ---
+publication_order: 6
 title: "Context Convergence Improves Answering Inferential Questions"
 authors:
   - "Jamshid Mozafari"

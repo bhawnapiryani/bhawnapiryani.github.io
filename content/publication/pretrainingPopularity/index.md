@@ -1,4 +1,5 @@
 ---
+publication_order: 5
 title: "Pretraining Exposure Explains Popularity Judgments in Large Language Models"
 authors:
   - "Jamshid Mozafari"

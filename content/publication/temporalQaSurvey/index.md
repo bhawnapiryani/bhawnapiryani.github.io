@@ -1,4 +1,5 @@
 ---
+publication_order: 1
 title: "It's High Time: A Survey of Temporal Question Answering"
 
 # Authors
