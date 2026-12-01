@@ -1,35 +1,40 @@
 {{ partial "minimalist/styles.html" . }}
 {{ $profile := site.GetPage "/authors/admin" }}
-<div class="academic-portfolio">
-  {{ with $profile }}
-  <section class="academic-profile" aria-label="Profile">
-    {{ with .Resources.GetMatch "avatar.jpg" }}<img class="academic-portrait" src="{{ .RelPermalink }}" alt="{{ $profile.Title }}" width="175" height="219">{{ end }}
-    <div class="academic-profile-content">
-      <div class="academic-identity">
-        <h1>{{ .Title }}</h1>
-        <div class="academic-affiliation">{{ .Params.role }}{{ range .Params.organizations }}<br>{{ if .url }}<a href="{{ .url }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}{{ end }}</div>
-      </div>
-      <h2 class="academic-about-heading">About Me</h2>
-      <div class="academic-bio">{{ .Content }}</div>
-      <div class="academic-social">
+<div class="academic-portfolio academic-home">
+  <div class="academic-home-intro">
+    {{ with $profile }}
+    <aside class="academic-profile-sidebar" aria-label="Profile">
+      {{ with .Resources.GetMatch "avatar.jpg" }}<img class="academic-portrait" src="{{ .RelPermalink }}" alt="{{ $profile.Title }}" width="{{ .Width }}" height="{{ .Height }}">{{ end }}
+      <h1>{{ .Title }}</h1>
+      <div class="academic-affiliation">{{ .Params.role }}{{ range .Params.organizations }}<br>{{ if .url }}<a href="{{ .url }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}{{ end }}</div>
+      <div class="academic-profile-links">
         {{ $labels := dict "academicons/google-scholar" "Google Scholar" "brands/github" "GitHub" "brands/linkedin" "LinkedIn" "academicons/orcid" "ORCID" "at-symbol" "Email" }}
+        {{ $icons := dict "academicons/google-scholar" "scholar" "brands/github" "github" "brands/linkedin" "linkedin" "academicons/orcid" "orcid" "at-symbol" "mail" }}
         {{ range .Params.profiles }}
           {{ $item := . }}
-          {{ with or .url .link }}<a href="{{ . }}">{{ index $labels $item.icon | default ($item.label | default $item.icon) }}</a>{{ end }}
+          {{ with or .url .link }}<a href="{{ . }}">{{ partial "minimalist/profile-icon.html" (index $icons $item.icon | default "link") }}<span>{{ index $labels $item.icon | default ($item.label | default $item.icon) }}</span></a>{{ end }}
         {{ end }}
-        <a href="{{ "cv/" | relURL }}">CV</a>
+        <a href="{{ "cv/" | relURL }}">{{ partial "minimalist/profile-icon.html" "cv" }}<span>Curriculum Vitae</span></a>
       </div>
-    </div>
-  </section>
-  {{ end }}
-  {{ range .Params.sections }}
-    {{ if eq .block "markdown" }}
-      <section class="academic-section academic-interests" id="research">
-        <h2>{{ .content.title }}</h2>
-        {{ .content.text | markdownify }}
-      </section>
+    </aside>
     {{ end }}
-  {{ end }}
+    <div class="academic-home-overview">
+      {{ with $profile }}
+      <section id="about">
+        <h2>About Me</h2>
+        <div class="academic-bio">{{ .Content }}</div>
+      </section>
+      {{ end }}
+      {{ range .Params.sections }}
+        {{ if eq .block "markdown" }}
+        <section class="academic-interests academic-home-interests" id="research">
+          <h2>{{ .content.title }}</h2>
+          {{ .content.text | markdownify }}
+        </section>
+        {{ end }}
+      {{ end }}
+    </div>
+  </div>
   <section class="academic-section" id="publications">
     <div class="academic-section-heading"><h2>Selected Publications</h2><a href="{{ "publication/" | relURL }}">See all publications →</a></div>
     {{ $papers := where site.RegularPages "Section" "publication" }}
