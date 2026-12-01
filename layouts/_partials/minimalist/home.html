@@ -35,11 +35,11 @@
       {{ end }}
   {{ with site.Data.academic_news }}
   <section class="academic-section academic-home-news" id="news">
-    <h2><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg> News</h2>
+    <h2>News</h2>
     <ul class="academic-news">
       {{ range . }}
       {{ if not .hide_on_home }}
-      <li><time>{{ .date }}</time><div>{{ .text }} {{ with .url }}<a href="{{ . }}">Details ↗</a>{{ end }}</div></li>
+      <li><time>{{ .date }}</time><div>{{ .text | markdownify }} {{ with .url }}<a href="{{ . }}">Details ↗</a>{{ end }}</div></li>
       {{ end }}
       {{ end }}
     </ul>

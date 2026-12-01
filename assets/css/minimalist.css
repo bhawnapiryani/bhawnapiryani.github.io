@@ -164,12 +164,12 @@
   .academic-home .academic-profile-links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px}
 }
 
-/* News is the primary homepage highlight; preserve the white reading canvas. */
-.academic-home-overview .academic-home-news{background:#f7ecef;border:1px solid #e6d8dd;border-left:3px solid #843b53;border-radius:5px;padding:22px 24px;margin-top:30px}
-.academic-home-news h2{display:flex;align-items:center;gap:10px;color:#65283e;margin-bottom:12px}
-.academic-home-news h2 svg{color:#843b53;flex-shrink:0}
+/* Minimal news: emphasis through typography, not tinted panels. */
+.academic-home-overview .academic-home-news{background:#fff;border:0;border-top:1px solid var(--portfolio-line);border-radius:0;padding:25px 0 0;margin-top:32px}
+.academic-home-news h2{color:#65283e;margin-bottom:12px}
 .academic-home-news .academic-news{font-size:15px}
-.academic-home-news .academic-news time{color:#843b53;font-weight:600}
-.academic-home-news .academic-news li+li{border-top:1px solid #e6d8dd}
-.academic-home-news .academic-news a{font-weight:600}
-@media(max-width:640px){.academic-home-overview .academic-home-news{padding:16px}.academic-home-news .academic-news li{grid-template-columns:78px minmax(0,1fr);gap:10px}}
+.academic-home-news .academic-news time{color:var(--portfolio-muted);font-weight:400}
+.academic-home-news .academic-news li+li{border-top:0}
+.academic-home-news .academic-news strong{font-weight:700;color:var(--portfolio-ink)}
+.academic-home-news .academic-news a{font-weight:400}
+@media(max-width:640px){.academic-home-news .academic-news li{grid-template-columns:78px minmax(0,1fr);gap:10px}}
