@@ -1,2 +1,14 @@
-/* Publication and homepage presentation are shared in assets/css/minimalist.css.
-   Remove the previous emerald gradients and global button overrides. */
+/* Global editorial identity, including pages rendered by the Hugo Blox theme. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap");
+:root{--portfolio-accent:#843b53;--portfolio-wine:#65283e;--portfolio-muted:#6f6468;--portfolio-ink:#2b2a2d;--portfolio-line:#e6d8dd}
+html,body{background:#fff!important;color:#2b2a2d;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+body h1,body h2,body h3{font-family:Lora,Georgia,serif;color:#65283e}
+body a:not([class*="text-white"]){color:#843b53}
+header,header nav,.navbar{background:#fff!important}
+header a,.navbar a{color:#65283e}
+header a:hover,.navbar a:hover{color:#843b53}
+header .navbar-brand,.navbar .navbar-brand{font-family:Lora,Georgia,serif;color:#65283e}
+header .navbar-brand::before,.navbar .navbar-brand::before{content:"";display:inline-block;width:28px;height:28px;margin-right:8px;vertical-align:middle;background:url("/media/bp-monogram.svg") center/contain no-repeat;flex-shrink:0}
+header [aria-current="page"],.navbar [aria-current="page"]{color:#843b53!important}
+body a:focus-visible,body button:focus-visible{outline:2px solid #843b53;outline-offset:3px}
+::selection{background:#f7ecef;color:#65283e}
