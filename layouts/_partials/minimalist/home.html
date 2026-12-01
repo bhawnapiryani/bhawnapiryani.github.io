@@ -33,9 +33,7 @@
         </section>
         {{ end }}
       {{ end }}
-    </div>
-  </div>
-  {{ with site.GetPage "/community" }}
+      {{ with site.GetPage "/community" }}
   <section class="academic-section academic-community" id="community">
     <div class="academic-section-heading"><h2>Featured Initiative</h2><a href="{{ .RelPermalink }}">Community &amp; Service →</a></div>
     {{ partial "minimalist/lab.html" . }}
@@ -56,5 +54,7 @@
     {{ $papers := where site.RegularPages "Section" "publication" }}
     {{ range first 5 (sort $papers "Date" "desc") }}{{ partial "minimalist/publication.html" . }}{{ end }}
   </section>
+    </div>
+  </div>
   {{ partial "minimalist/citation.html" . }}
 </div>

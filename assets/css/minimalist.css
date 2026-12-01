@@ -145,3 +145,21 @@
 .academic-news li+li{border-top:1px solid #eee5e8}
 .academic-interests li::marker{color:#843b53}
 @media(max-width:640px){.academic-home .academic-venue-label{width:fit-content}.academic-profile-sidebar h1{font-size:23px}}
+
+/* Full-height desktop homepage: sticky profile and one continuous reading column. */
+.academic-home{max-width:1160px}
+.academic-home-intro{grid-template-columns:250px minmax(0,1fr);gap:48px;align-items:start}
+.academic-home-overview{min-width:0}
+.academic-home-overview .academic-section{margin-top:32px}
+.academic-home-overview .academic-section-heading{gap:8px 14px}
+@media(min-width:801px){
+  .academic-home .academic-profile-sidebar{position:sticky;top:88px;align-self:start;max-height:calc(100vh - 104px);max-height:calc(100dvh - 104px);overflow-y:auto;overscroll-behavior-y:auto;scrollbar-width:thin;padding:0 6px 12px 0}
+}
+@media(max-width:800px){
+  .academic-home-intro{grid-template-columns:minmax(0,1fr);gap:32px}
+  .academic-home .academic-profile-sidebar{position:static;max-height:none;overflow:visible;display:grid;grid-template-columns:132px minmax(0,1fr);column-gap:18px;align-items:start}
+  .academic-home .academic-portrait{grid-column:1;grid-row:1/3;width:132px;height:132px;max-width:100%;margin:0}
+  .academic-home .academic-profile-sidebar h1{grid-column:2;font-size:23px;margin:4px 0}
+  .academic-home .academic-profile-sidebar .academic-affiliation{grid-column:2;margin:0}
+  .academic-home .academic-profile-links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px}
+}
