@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{ partial "minimalist/styles.html" . }}
+<div class="academic-portfolio academic-community">
+  <h1>{{ .Title }}</h1>
+  <section class="academic-section">
+    <h2>Shared Tasks &amp; Evaluation Labs</h2>
+    {{ partial "minimalist/lab.html" . }}
+  </section>
+  <section class="academic-section">
+    <h2>Conference Tutorials</h2>
+    {{ with site.GetPage "/tutorials" }}
+    {{ range .Params.tutorials }}
+    <article class="academic-entry">
+      <h3><a href="{{ .website }}">{{ .title }}</a></h3>
+      <p class="academic-entry-meta">{{ .venue }} · {{ .location }}</p>
+    </article>
+    {{ end }}
+    <a href="{{ .RelPermalink }}">All talks and tutorials →</a>
+    {{ end }}
+  </section>
+</div>
+{{ end }}
