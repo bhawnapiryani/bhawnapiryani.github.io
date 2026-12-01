@@ -107,9 +107,9 @@
 
 /* Larger circular avatar and recognizable brand marks. */
 .academic-home-intro{grid-template-columns:250px minmax(0,1fr);gap:40px}
-.academic-home .academic-portrait{width:240px;height:240px;max-width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center;border-radius:50%;margin:0 auto 18px}
+.academic-home .academic-portrait{width:200px;height:200px;max-width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center;border-radius:50%;margin:0 auto 18px}
 .academic-profile-links .academic-brand-icon{width:19px;height:19px;flex-shrink:0}
-@media(max-width:640px){.academic-home-intro{grid-template-columns:1fr;gap:28px}.academic-profile-sidebar{grid-template-columns:132px minmax(0,1fr)}.academic-home .academic-portrait{width:132px;height:132px;max-width:100%;margin:0}}
+@media(max-width:640px){.academic-home-intro{grid-template-columns:1fr;gap:28px}.academic-profile-sidebar{grid-template-columns:116px minmax(0,1fr)}.academic-home .academic-portrait{width:116px;height:116px;max-width:100%;margin:0}}
 
 /* Featured community initiative and chronological news. */
 .academic-lab{border:1px solid #e6d8dd;border-left:3px solid var(--portfolio-accent);border-radius:5px;padding:24px;background:#f7ecef}
@@ -157,8 +157,8 @@
 }
 @media(max-width:800px){
   .academic-home-intro{grid-template-columns:minmax(0,1fr);gap:32px}
-  .academic-home .academic-profile-sidebar{position:static;max-height:none;overflow:visible;display:grid;grid-template-columns:132px minmax(0,1fr);column-gap:18px;align-items:start}
-  .academic-home .academic-portrait{grid-column:1;grid-row:1/3;width:132px;height:132px;max-width:100%;margin:0}
+  .academic-home .academic-profile-sidebar{position:static;max-height:none;overflow:visible;display:grid;grid-template-columns:116px minmax(0,1fr);column-gap:18px;align-items:start}
+  .academic-home .academic-portrait{grid-column:1;grid-row:1/3;width:116px;height:116px;max-width:100%;margin:0}
   .academic-home .academic-profile-sidebar h1{grid-column:2;font-size:23px;margin:4px 0}
   .academic-home .academic-profile-sidebar .academic-affiliation{grid-column:2;margin:0}
   .academic-home .academic-profile-links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px}
@@ -173,3 +173,5 @@
 .academic-home-news .academic-news strong{font-weight:700;color:var(--portfolio-ink)}
 .academic-home-news .academic-news a{font-weight:400}
 @media(max-width:640px){.academic-home-news .academic-news li{grid-template-columns:78px minmax(0,1fr);gap:10px}}
+
+.academic-home-news .academic-news a strong{color:var(--portfolio-accent);font-weight:700}
