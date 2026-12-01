@@ -23,11 +23,13 @@ sections:
     content:
       title: Research Interests
       text: |
-        - Natural Language Processing
-        - Temporal Question Answering
-        - Information Retrieval
-        - Historical Document Retrieval
-        - Retrieval-Augmented Generation
+        - Temporal Information Retrieval and Question Answering
+        - Large Language Models and Temporal Reasoning
+        - Information Freshness and Evolving Knowledge
+        - Web Archives and Historical Information Access
+        - Robust Question Answering over Noisy and OCR-Processed Text
+        - Confidence Calibration and Reliability of LLMs
+        - Retrieval-Augmented Generation (RAG)
 
   - block: collection
     id: publications

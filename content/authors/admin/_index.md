@@ -232,6 +232,10 @@ awards:
       Awarded merit-based scholarship for one semester during Master of Computer Engineering program.
 ---
 
-Bhawna Piryani is a PhD researcher specializing in Natural Language Processing, with a particular focus on Temporal Question Answering and Information Retrieval. Her research aims to develop advanced AI systems that can better understand and respond to time-sensitive queries, as well as improve information access from diverse sources including historical documents.
+I am a PhD researcher at the University of Innsbruck, working at the intersection of Information Retrieval, Natural Language Processing, and Large Language Models, under the supervision of [Professor Adam Jatowt](https://ds-informatik.uibk.ac.at/doku.php?id=homepageAdam).
 
-She is passionate about making information more accessible through improved natural language understanding and has published several papers on information retrieval and temporal aspects of question answering systems.
+My research focuses on the temporal dimension of information access, particularly how AI systems retrieve, understand, and reason over information that changes over time. I am interested in temporal information retrieval and question answering, information freshness, and the reliability of large language models in handling time-sensitive knowledge.
+
+My research also explores robust question answering over noisy and OCR-processed documents, historical information access through web archives, and temporal reasoning over dynamic document collections.
+
+My broader goal is to develop reliable, temporally aware, and evidence-grounded AI systems that enable effective information access across diverse and evolving information sources.
