@@ -1,0 +1,8 @@
+{{- $name := .Params.publication_short | default (.Params.publication | default "Other") -}}
+{{- $key := lower $name -}}
+{{- $venue := $name -}}
+{{- range slice "ACL" "SIGIR" "EMNLP" "WSDM" "CIKM" "WWW" "NAACL" "COLING" "EACL" "AAAI" "IJCAI" -}}
+  {{- if hasPrefix $key (lower .) -}}{{- $venue = . -}}{{- end -}}
+{{- end -}}
+{{- if hasPrefix $key "arxiv" -}}{{- $venue = "arXiv" -}}{{- end -}}
+{{- return $venue -}}
