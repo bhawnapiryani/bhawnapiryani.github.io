@@ -1,5 +1,5 @@
 {{ $paper := . }}
-<article class="academic-pub">
+<article class="academic-pub" data-publication-venue="{{ partial "minimalist/venue-name.html" . }}">
   <div class="academic-venue-label">{{ with .Params.publication_short }}{{ . }}{{ else }}{{ $paper.Date.Format "2006" }}{{ end }}</div>
   <div>
     <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>

@@ -3,6 +3,27 @@
 <div class="academic-portfolio academic-publications">
   <h1>{{ .Title }}</h1>
   {{ with .Content }}<div class="academic-bio">{{ . }}</div>{{ end }}
+  {{ $counts := newScratch }}
+  {{ $venues := slice }}
+  {{ range .Data.Pages }}
+    {{ $venue := partial "minimalist/venue-name.html" . }}
+    {{ if not (in $venues $venue) }}{{ $venues = $venues | append $venue }}{{ end }}
+    {{ $counts.Add $venue 1 }}
+  {{ end }}
+  {{ $preferred := slice "ACL" "SIGIR" "EMNLP" "WSDM" "CIKM" "WWW" "NAACL" "COLING" }}
+  {{ $display := slice }}
+  {{ range $preferred }}{{ if in $venues . }}{{ $display = $display | append . }}{{ end }}{{ end }}
+  {{ range sort $venues }}{{ if not (in $display .) }}{{ $display = $display | append . }}{{ end }}{{ end }}
+  <div class="academic-venue-filter" data-venue-filter hidden>
+    <h2>Venues</h2>
+    <div class="academic-venue-chips" role="group" aria-label="Filter publications by venue">
+      <button type="button" data-filter-venue="all" aria-pressed="true">All <span>({{ len .Data.Pages }})</span></button>
+      {{ range $display }}
+        <button type="button" data-filter-venue="{{ . }}" aria-pressed="false">{{ . }} <span>({{ $counts.Get . }})</span></button>
+      {{ end }}
+    </div>
+    <p class="academic-venue-status" aria-live="polite"></p>
+  </div>
   {{ range .Data.Pages.GroupByDate "2006" "desc" }}
   <section class="academic-year" id="year-{{ .Key }}">
     <h2>{{ .Key }}</h2>
@@ -10,5 +31,34 @@
   </section>
   {{ end }}
   {{ partial "minimalist/citation.html" . }}
+<script>
+(function(){
+  var root=document.querySelector('.academic-publications');
+  if(!root)return;
+  var filter=root.querySelector('[data-venue-filter]');
+  if(!filter)return;
+  var buttons=Array.from(filter.querySelectorAll('[data-filter-venue]'));
+  var years=Array.from(root.querySelectorAll('.academic-year'));
+  var status=filter.querySelector('.academic-venue-status');
+  buttons.forEach(function(button){
+    button.addEventListener('click',function(){
+      var selected=button.dataset.filterVenue,total=0;
+      buttons.forEach(function(item){item.setAttribute('aria-pressed',String(item===button));});
+      years.forEach(function(year){
+        var visible=0;
+        year.querySelectorAll('.academic-pub').forEach(function(paper){
+          var show=selected==='all'||paper.dataset.publicationVenue===selected;
+          paper.hidden=!show;
+          if(show){visible++;total++;}
+        });
+        year.hidden=visible===0;
+      });
+      status.textContent=selected==='all'?'Showing all '+total+' publications':'Showing '+total+' publication'+(total===1?'':'s')+' in '+selected;
+    });
+  });
+  filter.hidden=false;
+})();
+</script>
+
 </div>
 {{ end }}

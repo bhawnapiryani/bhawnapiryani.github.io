@@ -175,3 +175,15 @@
 @media(max-width:640px){.academic-home-news .academic-news li{grid-template-columns:78px minmax(0,1fr);gap:10px}}
 
 .academic-home-news .academic-news a strong{color:var(--portfolio-accent);font-weight:700}
+
+/* Publication venue filters: compact, white, and keyboard-accessible. */
+.academic-venue-filter{margin:24px 0 12px}
+.academic-venue-filter h2{margin-bottom:12px;font-size:19px}
+.academic-venue-chips{display:flex;flex-wrap:wrap;gap:8px}
+.academic-venue-chips button{font:500 13px/1.5 Inter,Arial,sans-serif;color:#843b53;background:#fff;border:1px solid #c49ba8;border-radius:4px;padding:6px 12px;cursor:pointer}
+.academic-venue-chips button span{font-variant-numeric:tabular-nums}
+.academic-venue-chips button:hover{border-color:#843b53;text-decoration:underline}
+.academic-venue-chips button[aria-pressed="true"]{background:#843b53;color:#fff;border-color:#843b53}
+.academic-venue-status{font-size:13px;color:var(--portfolio-muted);margin:8px 0 0}
+.academic-venue-status:empty{display:none}
+.academic-publications [hidden]{display:none!important}
