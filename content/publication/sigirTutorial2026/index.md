@@ -1,6 +1,6 @@
 ---
 title: "Temporal Information Retrieval and Extraction: From Foundations to RAG"
-publication_order: 8
+publication_order: 11
 authors:
   - "admin"
   - "Avishek Anand"

@@ -1,15 +1,17 @@
 ---
-title: "Rankify: A comprehensive python toolkit for retrieval, re-ranking, and retrieval-augmented generation"
+publication_order: 10
+title: "Rankify: A Comprehensive Python Toolkit for Retrieval, Re-Ranking, and Retrieval-Augmented Generation"
 
 # Authors
 authors:
   - Abdelrahman Abdallah
   - admin
   - Jamshid Mozafari
-  - Mohammed Ali
+  - Andreas Herzinger
+  - Jamie Holdcroft
   - Adam Jatowt
 
-date: '2025-02-12T00:00:00Z'
+date: '2026-07-01T00:00:00Z'
 
 
 # Schedule page publish date (NOT publication's date)
@@ -22,10 +24,11 @@ date: '2025-02-12T00:00:00Z'
 publication_types: ['1']
 
 # Publication name and optional abbreviated publication name
-publication: "Arxiv"
-publication_short: "Arxiv 2025"
+publication: "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 3: System Demonstrations)"
+publication_short: "ACL Demo 2026"
+doi: "10.18653/v1/2026.acl-demo.21"
 
-abstract: "Retrieval, re-ranking, and retrieval-augmented generation (RAG) are critical components of modern applications in information retrieval, question answering, or knowledge-based text generation. However, existing solutions are often fragmented, lacking a unified framework that easily integrates these essential processes. The absence of a standardized implementation, coupled with the complexity of retrieval and re-ranking workflows, makes it challenging for researchers to compare and evaluate different approaches in a consistent environment. While existing toolkits such as Rerankers and RankLLM provide general-purpose reranking pipelines, they often lack the flexibility required for fine-grained experimentation and benchmarking. In response to these challenges, we introduce Rankify, a powerful and modular open-source toolkit designed to unify retrieval, re-ranking, and RAG within a cohesive framework. Rankify supports a wide range of retrieval techniques, including dense and sparse retrievers, while incorporating state-of-the-art re-ranking models to enhance retrieval quality."
+abstract: "Rankify is an open-source modular toolkit integrating retrieval, reranking and generation. It provides benchmark datasets, retrieval and reranking models, multiple RAG approaches, and interfaces for experimentation and deployment."
 tags:
   - Framework
   - Information Retrieval
@@ -41,7 +44,7 @@ reading_time: false    # Removes reading time estimate
 
 # Links - order matters for display
 links:
-  - name: Paper
+  - name: arXiv
     url: 'https://arxiv.org/abs/2502.02464'
     icon_pack: fas
     icon: file-pdf
@@ -52,8 +55,8 @@ links:
 
 
 
-url_pdf: 'https://arxiv.org/abs/2502.02464'
-url_code: ''
+url_pdf: 'https://aclanthology.org/2026.acl-demo.21.pdf'
+url_code: 'https://github.com/DataScienceUIBK/rankify'
 url_dataset: ''
 url_bib: 'https://raw.githubusercontent.com/bhawnapiryani/bhawnapiryani.github.io/main/content/publication/Rankify/cite.bib'
 url_poster: ''
